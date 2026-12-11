@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football Royale</title>
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+<section id="menu">
+<header class="hero">
+<div class="logo"><span>Football</span><em>Royale</em></div>
+<p class="sub">Collect players. Pick your stadium. Score the goals.</p>
+</header>
+<nav class="tabs">
+<button id="t-play" class="on">Play</button><button id="t-squad">Squad</button><button id="t-chests">Chests</button><button id="t-stad">Stadiums</button><button id="t-table">Table</button>
+</nav>
+<div class="panel" id="p-play">
+<div class="lobby">
+<div class="field"><label for="nm">Manager name</label><input id="nm" placeholder="Your name" maxlength="12"></div>
+<div class="field"><label for="df">Difficulty</label><select id="df"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select></div>
+</div>
+<div class="venue"><span class="k">Tonight’s venue</span><b id="sn">Wembley Stadium</b><small id="sc"></small></div>
+<ol class="steps"><li>Pick a card from your hand</li><li>Tap your half of the pitch to deploy it</li><li>Score in the two mini goals, then break the big goal</li></ol>
+<p class="note">Names and positions are real, but the ratings are our own made-up numbers.</p>
+<div class="row wrap"><button class="r" id="share">Share this game</button></div>
+<p class="note" id="shmsg"></p>
+</div>
+<div class="panel" id="p-squad" hidden>
+<h2>Your squad <span id="cnt"></span></h2>
+<div id="pool"></div>
+</div>
+<div class="panel" id="p-chests" hidden>
+<h2>Chests <span id="chn"></span></h2>
+<button class="r" id="free" hidden></button>
+<div id="chests" class="row wrap"></div>
+<div id="reveal"></div>
+<details><summary>Chest odds</summary><div id="odds"></div></details>
+</div>
+<div class="panel" id="p-stad" hidden>
+<h2>Choose your stadium</h2>
+<div id="stad"></div>
+</div>
+<div class="panel" id="p-table" hidden>
+<h2 id="lbt">Leaderboard</h2>
+<div id="lb"></div>
+<p class="note">Results always save in this browser. Classmates who have contributor access to this page also land on the shared class board.</p>
+<div class="row wrap"><button class="r" id="clr">Clear results</button><button class="r" id="wipe">Reset progress</button></div>
+</div>
+<div class="startbar"><div class="sbinfo"><span id="dk">Pick 8 players</span><span id="sv"></span></div><button class="r" id="go">Start match</button></div>
+</section>
+<section id="game" hidden>
+<header><span>⚽ Football Royale</span><span id="cr">0 - 0</span><span id="tm">3:00</span></header>
+<div id="cw"><canvas id="cv" width="840" height="1240"></canvas><div id="ov" hidden></div><div id="cmt" hidden></div><div id="bn" hidden></div></div>
+<div id="eb"><div id="ef"></div><div id="et"></div></div>
+<div id="hand"></div>
+<p id="nx"></p>
+<div class="row wrap"><button class="r" id="rs">Rematch</button><button class="r" id="mt">Sound: on</button><button class="r" id="vc">Voice: on</button><button class="r" id="pz">Pause</button><button class="r" id="bk">Menu and chests</button></div>
+</section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
